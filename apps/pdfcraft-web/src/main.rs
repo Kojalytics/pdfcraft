@@ -113,6 +113,8 @@ struct PhoneStart {
 #[cfg(target_arch = "wasm32")]
 impl eframe::App for PhoneStart {
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        crate::phone::announce_touch(raw);
+        crate::phone::two_finger_pan(ctx, raw);
         eframe::App::raw_input_hook(&mut self.app, ctx, raw);
     }
 

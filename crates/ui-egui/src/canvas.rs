@@ -2589,12 +2589,15 @@ pub fn document_area(app: &mut PdfCraftApp, index: usize, ui: &mut egui::Ui) {
     }
     let sharp_held = now_scale < view.sharp_hold_until;
     view.current_scale_tag = tag;
-    let hand = app.quick_tool == QuickTool::Hand;
+    // On a touch screen a finger drag with the Select tool scrolls, as phone readers do (a tap
+    // still follows links and fills fields); text selection stays with the mouse.
+    let touch_pan = app.quick_tool == QuickTool::Select && ui.input(|i| i.has_touch_screen());
+    let hand = app.quick_tool == QuickTool::Hand || touch_pan;
     let tool = app.quick_tool;
     // Text selection runs for the Select tool and for the markup tools (highlight…).
     let selects_text = match tool {
         QuickTool::Comment(t) => t.markup().is_some() || t == comments::CommentTool::ReplaceText,
-        QuickTool::Select => !preparing,
+        QuickTool::Select => !preparing && !touch_pan,
         QuickTool::Redact | QuickTool::ColumnSelect => true,
         QuickTool::Hand
         | QuickTool::Measure(_)
