@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Angebot 2026-118 – Atelier Nordlicht</title>
+<style>
+  @font-face { font-family: "Inter"; src: url("file:///Users/kojalytics/koja-web-build/craft-fonts/fonts/inter/Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("file:///Users/kojalytics/koja-web-build/craft-fonts/fonts/inter/Inter-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Inter"; src: url("file:///Users/kojalytics/koja-web-build/craft-fonts/fonts/inter/Inter-Bold.ttf"); font-weight: 700; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; color: #1d2433; font-size: 10.5pt; line-height: 1.5; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 20mm 16mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a, #0ea5e9 55%, #34d399); position: relative; }
+  .mark::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 11px; height: 3px; border-radius: 2px; background: #fff; opacity: .9; box-shadow: 0 -8px 0 rgba(255,255,255,.6), 0 -16px 0 rgba(255,255,255,.35); }
+  .brand b { display: block; font-size: 14pt; letter-spacing: .01em; }
+  .brand span { color: #64748b; font-size: 9pt; }
+  .sender { text-align: right; font-size: 8.5pt; color: #64748b; line-height: 1.45; }
+  .addr { margin-top: 13mm; font-size: 10pt; }
+  .addr small { display: block; color: #94a3b8; font-size: 7.5pt; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; margin-bottom: 6px; width: 85mm; }
+  .meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10mm; }
+  h1 { font-size: 22pt; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 13pt; margin: 0 0 8px; }
+  .meta dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; font-size: 9pt; }
+  .meta dt { color: #64748b; } .meta dd { margin: 0; text-align: right; font-weight: 600; }
+  p { margin: 0 0 9px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 9.5pt; }
+  th { text-align: left; font-weight: 600; color: #475569; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid #1e3a8a; padding: 6px 6px; }
+  td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  td small { display: block; color: #64748b; font-size: 8.5pt; }
+  .num { text-align: right; white-space: nowrap; }
+  .sum { width: 70mm; margin-left: auto; font-size: 10pt; }
+  .sum td { border: 0; padding: 3px 6px; }
+  .sum tr.total td { border-top: 2px solid #1e3a8a; font-weight: 700; font-size: 12pt; padding-top: 7px; }
+  .note { margin-top: 7mm; padding: 10px 14px; border-left: 4px solid #0ea5e9; background: #f0f9ff; font-size: 9.5pt; }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+  .hero { height: 62mm; border-radius: 10px; margin: 4mm 0 8mm; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #1e1b4b 0%, #7c3aed 38%, #f97316 70%, #fde68a 100%); }
+  .sun { position: absolute; width: 34mm; height: 34mm; border-radius: 50%; left: 50%; top: 52%; transform: translate(-50%, -50%); background: radial-gradient(circle, #fff7d6 0%, #fdba74 60%, rgba(253,186,116,0) 72%); }
+  .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(180deg, #0c4a6e, #082f49); }
+  .wave { position: absolute; left: 0; right: 0; height: 2px; background: rgba(253,230,138,.55); }
+  .hill { position: absolute; bottom: 38%; width: 60%; height: 28mm; border-radius: 50% 50% 0 0; background: #312e81; opacity: .85; }
+  .hero-cap { position: absolute; left: 14px; top: 12px; color: #fff; font-weight: 600; font-size: 11pt; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .plan td:first-child { width: 26mm; color: #1e3a8a; font-weight: 600; }
+  .bar { height: 9px; border-radius: 5px; background: linear-gradient(90deg, #0ea5e9, #34d399); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 6mm; }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 10.5pt; }
+  .card ul { margin: 0; padding-left: 16px; } .card li { margin-bottom: 3px; }
+  .field { margin-top: 12mm; }
+  .field label { display: block; font-size: 8.5pt; color: #64748b; margin-bottom: 9mm; }
+  .line { border-bottom: 1px solid #334155; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; }
+  .check { display: flex; gap: 10px; align-items: center; margin: 7px 0; }
+  .box { width: 13px; height: 13px; border: 1.5px solid #334155; border-radius: 3px; flex: none; }
+  .stamp { margin-top: 12mm; padding: 12px 14px; border-radius: 10px; background: #f8fafc; font-size: 9pt; color: #475569; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="head">
+    <div class="brand"><div class="mark"></div><div><b>Atelier Nordlicht</b><span>Gestaltung &amp; Fotografie</span></div></div>
+    <div class="sender">Atelier Nordlicht<br>Musterstraße 12<br>20095 Hamburg<br>hallo@atelier-nordlicht.example</div>
+  </div>
+  <div class="addr">
+    <small>Atelier Nordlicht · Musterstraße 12 · 20095 Hamburg</small>
+    Café Hafenblick<br>Frau Lena Berger<br>Am Kai 4<br>24103 Kiel
+  </div>
+  <div class="meta">
+    <h1>Angebot</h1>
+    <dl><dt>Angebot Nr.</dt><dd>2026-118</dd><dt>Datum</dt><dd>11.12.2026</dd><dt>Gültig bis</dt><dd>15.01.2027</dd></dl>
+  </div>
+  <p style="margin-top:8mm">Sehr geehrte Frau Berger,</p>
+  <p>vielen Dank für das nette Gespräch. Wie besprochen erhalten Sie hier unser Angebot für den neuen Auftritt des Café Hafenblick: ein frisches Logo, die neue Speisekarte und Bilder für Ihre Website.</p>
+  <table>
+    <thead><tr><th>Pos.</th><th>Leistung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Gesamt</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Logo-Entwicklung<small>3 Entwürfe, 2 Korrekturrunden, alle Dateiformate</small></td><td class="num">1</td><td class="num">890,00 €</td><td class="num">890,00 €</td></tr>
+      <tr><td>2</td><td>Speisekarte gestalten<small>8 Seiten A4, Satz und Druckvorlage</small></td><td class="num">8</td><td class="num">65,00 €</td><td class="num">520,00 €</td></tr>
+      <tr><td>3</td><td>Fotoshooting im Café<small>halber Tag, inkl. Bildbearbeitung</small></td><td class="num">1</td><td class="num">480,00 €</td><td class="num">480,00 €</td></tr>
+      <tr><td>4</td><td>Website-Bilder<small>12 Motive, für Web optimiert</small></td><td class="num">12</td><td class="num">25,00 €</td><td class="num">300,00 €</td></tr>
+    </tbody>
+  </table>
+  <table class="sum">
+    <tr><td>Zwischensumme</td><td class="num">2.190,00 €</td></tr>
+    <tr><td>MwSt. 19 %</td><td class="num">416,10 €</td></tr>
+    <tr class="total"><td>Gesamt</td><td class="num">2.606,10 €</td></tr>
+  </table>
+  <div class="note"><b>Zahlung:</b> 50 % bei Auftrag, 50 % nach Abnahme. Den Zeitplan finden Sie auf Seite 2, die Auftragsbestätigung zum Unterschreiben auf Seite 3.</div>
+  <p style="margin-top:8mm">Mit freundlichen Grüßen<br><b>Jonas Albrecht</b>, Atelier Nordlicht</p>
+  <div class="foot"><span>Beispieldokument – erstellt für Koja PDF</span><span>Seite 1 von 3</span></div>
+</section>
+
+<section class="page">
+  <h1>Projektplan</h1>
+  <div class="hero">
+    <div class="hill" style="left:-10%"></div><div class="hill" style="left:55%; width:55%; height:22mm"></div>
+    <div class="sun"></div>
+    <div class="sea"><div class="wave" style="top:18%"></div><div class="wave" style="top:38%; opacity:.6"></div><div class="wave" style="top:60%; opacity:.35"></div></div>
+    <div class="hero-cap">Stimmungsbild: Café Hafenblick bei Sonnenuntergang</div>
+  </div>
+  <h2>Zeitplan</h2>
+  <table class="plan">
+    <thead><tr><th>Woche</th><th>Schritt</th><th style="width:55mm">Fortschritt</th></tr></thead>
+    <tbody>
+      <tr><td>KW 2</td><td>Auftakt-Termin, Moodboard und Farbwelt</td><td><div class="bar" style="width:100%"></div></td></tr>
+      <tr><td>KW 3–4</td><td>Logo-Entwürfe und Korrekturen</td><td><div class="bar" style="width:70%"></div></td></tr>
+      <tr><td>KW 5</td><td>Fotoshooting im Café</td><td><div class="bar" style="width:35%"></div></td></tr>
+      <tr><td>KW 6–7</td><td>Speisekarte: Satz, Bilder, Druckvorlage</td><td><div class="bar" style="width:15%"></div></td></tr>
+      <tr><td>KW 8</td><td>Abnahme und Übergabe aller Dateien</td><td><div class="bar" style="width:5%"></div></td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card"><h3>Was wir brauchen</h3><ul><li>Ihre aktuelle Speisekarte</li><li>Wünsche zu Farben und Stil</li><li>Ein Termin fürs Fotoshooting</li></ul></div>
+    <div class="card"><h3>Was Sie bekommen</h3><ul><li>Logo als PDF, SVG und PNG</li><li>Druckfertige Speisekarte</li><li>12 Bilder für Ihre Website</li></ul></div>
+  </div>
+  <div class="note">Termine sind Vorschläge. Wir stimmen sie nach Ihrer Zusage gemeinsam ab.</div>
+  <div class="foot"><span>Beispieldokument – erstellt für Koja PDF</span><span>Seite 2 von 3</span></div>
+</section>
+
+<section class="page">
+  <h1>Auftragsbestätigung</h1>
+  <p style="margin-top:6mm">Hiermit beauftrage ich das Atelier Nordlicht mit den Leistungen aus dem Angebot Nr. 2026-118 vom 11.12.2026.</p>
+  <h2 style="margin-top:8mm">Gewünschte Leistungen</h2>
+  <div class="check"><div class="box"></div>Logo-Entwicklung</div>
+  <div class="check"><div class="box"></div>Speisekarte gestalten</div>
+  <div class="check"><div class="box"></div>Fotoshooting im Café</div>
+  <div class="check"><div class="box"></div>Website-Bilder</div>
+  <div class="row">
+    <div class="field"><label>Name</label><div class="line"></div></div>
+    <div class="field"><label>Firma</label><div class="line"></div></div>
+  </div>
+  <div class="row">
+    <div class="field"><label>Ort, Datum</label><div class="line"></div></div>
+    <div class="field"><label>Unterschrift</label><div class="line"></div></div>
+  </div>
+  <div class="stamp">Bitte unterschreiben und an hallo@atelier-nordlicht.example zurücksenden. Vielen Dank für Ihr Vertrauen!</div>
+  <div class="foot"><span>Beispieldokument – erstellt für Koja PDF</span><span>Seite 3 von 3</span></div>
+</section>
+
+</body>
+</html>

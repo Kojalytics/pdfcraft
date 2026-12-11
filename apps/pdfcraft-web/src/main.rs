@@ -54,6 +54,20 @@ fn main() {
                             ctx.request_repaint();
                         });
                     }
+                    // Kojalytics: a visit without a file opens a sample to try, a three-page offer
+                    // with a table, a picture and a form to sign, German (A4, `beispiel.html`) with the
+                    // German interface, otherwise English (Letter, `sample.html`); both printed to PDF
+                    // by headless Chrome. `?blank`: the Home tab.
+                    if query_param("file").is_none() && query_param("host").is_none() && query_param("blank").is_none()
+                        && let Ok(mut q) = app.startup_inbox.lock()
+                    {
+                        // (The language the first frame will draw in: the saved choice, else the browser's.)
+                        q.push(if pdfcraft_ui_egui::i18n::Lang::from_pref(&app.language).code() == "de" {
+                            ("Angebot-Beispiel.pdf".to_string(), include_bytes!("beispiel.pdf").to_vec())
+                        } else {
+                            ("Sample-Quote.pdf".to_string(), include_bytes!("sample.pdf").to_vec())
+                        });
+                    }
                     // eframe never raises a close request on a browser reload or tab close, so `guard_quit` never
                     // prompts; ask the browser to confirm instead while a document has unsaved work (#812).
                     warn_before_unload(app.unsaved_flag.clone());
