@@ -4,6 +4,9 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 #[cfg(target_arch = "wasm32")]
+mod phone;
+
+#[cfg(target_arch = "wasm32")]
 fn main() {
     use eframe::wasm_bindgen::JsCast;
     use pdfcraft_ui_egui::PdfCraftApp;
@@ -41,7 +44,7 @@ fn main() {
                                     }
                                 }
                                 Err(e) => {
-                                    eframe::web_sys::console::error_1(&format!("PdfKoja: could not fetch {url}: {e}").into());
+                                    eframe::web_sys::console::error_1(&format!("Koja PDF: could not fetch {url}: {e}").into());
                                     // Shown in the app too, not only in the console (#173).
                                     if let Ok(mut q) = failed.lock() {
                                         q.push((name, e));
@@ -71,6 +74,18 @@ fn main() {
                         app.host_dirty = Some(bridge.dirty_fn());
                         bridge.post_ready();
                     }
+                    if phone::is_phone() {
+                        // A phone: the interface zoomed out a little while the user keeps the
+                        // automatic size (Preferences ▸ Interface size), and the tool and side
+                        // panels closed, so the page gets the width. The mode bar's workspaces,
+                        // the rail and View ▸ Side panels open them again.
+                        app.system_text_scale = phone::zoom();
+                        let stored = (app.left_open, app.right, app.right_panel_closed);
+                        app.left_open = false;
+                        app.right = None;
+                        app.right_panel_closed = true;
+                        return Ok(Box::new(PhoneStart { app, stored }));
+                    }
                     Ok(Box::new(app))
                 }),
             )
@@ -84,6 +99,42 @@ fn main() {
             }
         }
     });
+}
+
+/// The app on a phone. Its panels start closed there, but the stored settings keep them as they
+/// were: a panel still closed is saved as it was stored, one the user opened since as it is.
+#[cfg(target_arch = "wasm32")]
+struct PhoneStart {
+    app: pdfcraft_ui_egui::PdfCraftApp,
+    /// The stored `left_open`, `right` and `right_panel_closed`.
+    stored: (bool, Option<pdfcraft_ui_egui::RightPanel>, bool),
+}
+
+#[cfg(target_arch = "wasm32")]
+impl eframe::App for PhoneStart {
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        eframe::App::raw_input_hook(&mut self.app, ctx, raw);
+    }
+
+    fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        let now = (self.app.left_open, self.app.right, self.app.right_panel_closed);
+        if !self.app.left_open {
+            self.app.left_open = self.stored.0;
+        }
+        if self.app.right.is_none() {
+            (self.app.right, self.app.right_panel_closed) = (self.stored.1, self.stored.2);
+        }
+        eframe::App::save(&mut self.app, storage);
+        (self.app.left_open, self.app.right, self.app.right_panel_closed) = now;
+    }
+
+    fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        eframe::App::logic(&mut self.app, ctx, frame);
+    }
+
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        eframe::App::ui(&mut self.app, ui, frame);
+    }
 }
 
 #[cfg(target_arch = "wasm32")]

@@ -23,7 +23,7 @@ pub struct Link {
 
 /// In the order they are shown.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.app_page", label: "PdfKoja web page", url: APP_PAGE, icon: "globe" },
+    Link { command: "help.app_page", label: "Koja PDF web page", url: APP_PAGE, icon: "globe" },
     Link { command: "help.website", label: "Kojalytics website", url: WEBSITE, icon: "external-link" },
 ];
 

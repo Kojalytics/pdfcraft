@@ -491,19 +491,40 @@ pub fn mode_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
         .show(ui, |ui| {
             ui.horizontal_centered(|ui| {
                 ui.spacing_mut().item_spacing.x = 2.0;
+                // A phone-narrow bar (the web app on a phone): the workspaces scroll sideways and
+                // only Find stays on the right, as a button, so nothing runs over the menu.
+                let narrow = ui.max_rect().width() < 700.0;
                 main_menu(app, ui);
                 ui.add_space(6.0);
                 ui.painter().vline(ui.cursor().left(), ui.max_rect().y_range().shrink(12.0), Stroke::new(1.0, t.divider));
                 ui.add_space(10.0);
-                for (mode, label) in
-                    [(Mode::AllTools, "All tools"), (Mode::Read, "Read"), (Mode::Edit, "Edit"), (Mode::Convert, "Convert"), (Mode::Sign, "E-Sign")]
-                {
-                    if widgets::mode_tab(ui, tl!(label), app.mode == mode).clicked() {
-                        app.switch_mode(mode, true);
+                let mut modes = |ui: &mut egui::Ui| {
+                    for (mode, label) in [
+                        (Mode::AllTools, "All tools"),
+                        (Mode::Read, "Read"),
+                        (Mode::Edit, "Edit"),
+                        (Mode::Convert, "Convert"),
+                        (Mode::Sign, "E-Sign"),
+                    ] {
+                        if widgets::mode_tab(ui, tl!(label), app.mode == mode).clicked() {
+                            app.switch_mode(mode, true);
+                        }
                     }
+                };
+                if narrow {
+                    let width = (ui.available_width() - 40.0).max(0.0);
+                    egui::ScrollArea::horizontal().id_salt("mode_tabs").max_width(width).show(ui, |ui| ui.horizontal(|ui| modes(ui)));
+                } else {
+                    modes(ui);
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = 4.0;
+                    if narrow {
+                        if icons::button(ui, "search", 32.0, false, tl!("Find tools and commands")).clicked() {
+                            app.palette_open = true;
+                        }
+                        return;
+                    }
                     let has_doc = app.active.is_some();
                     ui.add_enabled_ui(has_doc, |ui| {
                         let tip = crate::commands::command_tip(ui.ctx(), tl!("Print ({key})"), "print.dialog");

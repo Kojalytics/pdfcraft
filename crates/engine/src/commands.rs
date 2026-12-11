@@ -370,10 +370,10 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("page.split", "Split document…", PAGES, None, Assembly, "scissors"),
     c("page.number", "Number pages…", PAGES, None, Assembly, "hash"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.app_page", "PdfKoja web page", HELP, None, Nothing, "globe"),
+    c("help.app_page", "Koja PDF web page", HELP, None, Nothing, "globe"),
     c("help.website", "Kojalytics website", HELP, None, Nothing, "external-link"),
     c("help.check_updates", "Check for updates…", HELP, None, Nothing, "cloud"),
-    c("help.about", "About PdfKoja", HELP, None, Nothing, "info"),
+    c("help.about", "About Koja PDF", HELP, None, Nothing, "info"),
 ];
 
 pub fn command(id: &str) -> Option<&'static CommandSpec> {
