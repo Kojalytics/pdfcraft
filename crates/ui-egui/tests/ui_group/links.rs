@@ -21,12 +21,12 @@ fn harness(setup: impl FnOnce(&mut PdfCraftApp) + 'static) -> Harness<'static, P
 fn no_discord_or_github_buttons() {
     let h = harness(|_| {});
     assert!(h.query_by_label("Discord").is_none() && h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("PdfKoja on GitHub").is_none());
+    assert!(h.query_by_label("Koja PDF on GitHub").is_none());
 }
 
 #[test]
 fn home_screen_links() {
-    for (label, url) in [("PdfKoja web page", "https://www.kojalytics.com/koja-apps"), ("Kojalytics website", "https://kojalytics.com")] {
+    for (label, url) in [("Koja PDF web page", "https://www.kojalytics.com/koja-apps"), ("Kojalytics website", "https://kojalytics.com")] {
         let mut h = harness(|_| {});
         h.get_by_label("Join the Kojalytics community");
         h.get_by_label(label).click();
@@ -44,7 +44,7 @@ fn about_dialog_shows_the_brand_and_links() {
         app.dialog = Some(Dialog::About);
     });
     assert!(h.query_all_by_label("Kojalytics").count() >= 2, "the mark and the wordmark (alt text)");
-    h.get_by_label("PdfKoja web page").click();
+    h.get_by_label("Koja PDF web page").click();
     h.run_steps(2);
     assert_eq!(h.state().last_opened_url.as_deref(), Some(links::APP_PAGE));
 }

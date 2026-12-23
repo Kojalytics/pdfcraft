@@ -55,7 +55,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> PdfKoja $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> Koja PDF $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [ "$SKIP_BUILD" = 0 ]; then
@@ -118,7 +118,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
 cp "$WORK/bin/pdfcraft" "$APP/Contents/MacOS/PdfKoja"
 cp "$ROOT/assets/app-icon/pdfcraft.icns" "$APP/Contents/Resources/PdfKoja.icns"
-# The standard About panel (PdfKoja menu > About PdfKoja) shows Credits.rtf under the version:
+# The standard About panel (Koja PDF menu > About Koja PDF) shows Credits.rtf under the version:
 # the website and Discord links the in-app About dialog has (#1287).
 cp "$HERE/Credits.rtf" "$APP/Contents/Resources/Credits.rtf"
 copy_font_licences "$APP/Contents/Resources"
@@ -128,6 +128,18 @@ stage_models "$APP/Contents/Resources/models"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
   -e "s/@BUILD_SHA@/${PDFCRAFT_BUILD_SHA:-unknown}/g" \
   "$HERE/Info.plist.in" >"$APP/Contents/Info.plist"
+# Finder, the Dock and Launchpad show the app's name; the bundle keeps its one-word file name.
+SHOWN="$(plutil -extract CFBundleDisplayName raw -o - "$APP/Contents/Info.plist")"
+FILE_NAME="$(basename "$APP" .app)"
+if [ "$SHOWN" != "$FILE_NAME" ]; then
+  plutil -replace CFBundleDisplayName -string "$FILE_NAME" "$APP/Contents/Info.plist"
+  plutil -replace LSHasLocalizedDisplayName -bool true "$APP/Contents/Info.plist"
+  for l in en de es fr it nl pt pt-BR pl cs hu tr ru ja ko zh-Hans zh-Hant; do
+    mkdir -p "$APP/Contents/Resources/$l.lproj"
+    printf '"CFBundleDisplayName" = "%s";\n"CFBundleName" = "%s";\n' "$SHOWN" "$SHOWN" \
+      >"$APP/Contents/Resources/$l.lproj/InfoPlist.strings"
+  done
+fi
 plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 
@@ -176,7 +188,7 @@ hdiutil_retry() {
     sleep $((attempt * 10))
   done
 }
-hdiutil_retry create create -srcfolder "$STAGE" -volname "PdfKoja" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
+hdiutil_retry create create -srcfolder "$STAGE" -volname "Koja PDF" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 # The app inside the image must still pass --strict, so a makehybrid-style regression can't ship.

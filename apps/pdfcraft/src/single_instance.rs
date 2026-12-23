@@ -234,7 +234,7 @@ fn claim_at(path: &std::path::Path, files: &[String], may_hand_off: bool) -> Cla
                 return match hand_off(&stream, files) {
                     Ok(()) => Claim::HandedOff,
                     Err(e) => {
-                        log::warn!("couldn't hand the files to the running PdfKoja ({e}); opening a new window");
+                        log::warn!("couldn't hand the files to the running Koja PDF ({e}); opening a new window");
                         Claim::Alone
                     }
                 };
@@ -285,7 +285,7 @@ fn hand_off(stream: &UnixStream, files: &[String]) -> std::io::Result<()> {
     writer.write_all(request(files).as_bytes())?;
     let mut reply = String::new();
     std::io::BufReader::new(stream.take(16)).read_line(&mut reply)?;
-    if reply == "ok\n" { Ok(()) } else { Err(std::io::Error::other("the running PdfKoja didn't confirm")) }
+    if reply == "ok\n" { Ok(()) } else { Err(std::io::Error::other("the running Koja PDF didn't confirm")) }
 }
 
 /// Accept launches on a background thread for as long as the process runs.
