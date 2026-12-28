@@ -22,6 +22,7 @@ use crate::EditError;
 
 #[path = "text_regions.rs"]
 mod regions;
+pub use regions::edit_single_paragraphs;
 use regions::{group_blocks, rewrite_styled_block};
 
 /// One line of existing text.

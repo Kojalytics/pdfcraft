@@ -1,6 +1,16 @@
 //! Geometry-based regions and mixed-style rewriting of existing text.
 
 use super::*;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static SINGLE_PARAGRAPHS: AtomicBool = AtomicBool::new(false);
+
+/// From now on a region to edit is one paragraph, for screens where a finger points at it: it
+/// ends where the size of the letters or the distance between the rows changes, as after a
+/// heading or before the next paragraph. Without this a region holds everything set together.
+pub fn edit_single_paragraphs() {
+    SINGLE_PARAGRAPHS.store(true, Ordering::Relaxed);
+}
 
 fn same_plane(a: &TextLine, b: &TextLine) -> bool {
     let at = Matrix(a.origin.tm).then(&Matrix(a.origin.ctm));
@@ -105,8 +115,24 @@ fn group_layout(lines: &[TextLine], mixed: bool) -> Vec<TextBlock> {
             let tol = prev.size.max(first.size).max(1.0);
             let aligned =
                 (pr[0] - frame[0]).abs() < tol || ((pr[0] + pr[2] - frame[0] - frame[2]) / 2.0).abs() < tol || (pr[2] - frame[2]).abs() < tol;
+            let size = first.size.max(prev.size);
+            let lead = block
+                .rows
+                .iter()
+                .rev()
+                .nth(1)
+                .and_then(|r| r.first())
+                .and_then(|i| lines.get(*i))
+                .map(|l| l.frame_origin().1 - prev.frame_origin().1);
+            let one = !SINGLE_PARAGRAPHS.load(Ordering::Relaxed)
+                || first.size.min(prev.size) >= size * 0.8
+                    && match lead {
+                        Some(lead) => (gap - lead).abs() < lead.abs() * 0.15 + 0.5,
+                        // Rows far apart are double spacing only where the first one is full.
+                        None => gap < size * 1.7 || (pr[2] - pr[0] > size * 30.0 && frame[2] - frame[0] < pr[2] - pr[0] + size),
+                    };
             // OCR lines stay apart: the scan fixes where each one is, so they never rewrap together.
-            (!mixed || !(invisible(prev) || invisible(first)))
+            (!mixed || (one && !(invisible(prev) || invisible(first))))
                 && (mixed || same_style(prev, first))
                 && same_plane(prev, first)
                 && aligned
